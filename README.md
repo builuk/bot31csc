@@ -2,5 +2,6 @@
 
 cp .env.example .env
 
-**python.exe -m pip install -r requirements.txt                                       **
-**pip install -r requirements.txt                                       **
+python.exe -m pip install -r requirements.txt          
+
+pip install -r requirements.txt  

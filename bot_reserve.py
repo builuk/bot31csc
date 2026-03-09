@@ -15,13 +15,12 @@ url = f"{URL}{bot_key}/"
 
 def last_update(request):
     response = requests.get(request + 'getUpdates')
-    # TODO: Uncomment just for local testing
-    # print(response)
     response = response.json()
     print(response)
     results = response['result']
-    total_updates = len(results) - 1
-    return results[total_updates]
+    if not results:
+        return None
+    return results[-1]
 
 
 def get_chat_id(update):
@@ -42,11 +41,14 @@ def send_message(chat, text):
 
 def main():
     try:
-        update_id = last_update(url)['update_id']
+        update_id = None
         while True:
-            # pythonanywhere
             time.sleep(1)
             update = last_update(url)
+            if update is None:
+                continue
+            if update_id is None:
+                update_id = update['update_id']
             if update_id == update['update_id']:
                 if get_message_text(update).lower() == 'hi' or get_message_text(
                         update).lower() == 'hello' or get_message_text(update).lower() == 'hey':
@@ -57,7 +59,9 @@ def main():
                     send_message(get_chat_id(update), 'Finish')
                     break
                 elif get_message_text(update).lower() == 'python':
-                    send_message(get_chat_id(update), 'version 3.10')
+                    send_message(get_chat_id(update), 'version 3.14')
+                elif get_message_text(update).lower() == 'name':
+                    send_message(get_chat_id(update), 'CSC31')
                 # from weather import get_weather
                 elif 'weather' in get_message_text(update).lower():
                     city = get_message_text(update).lower().replace('weather ', '')
